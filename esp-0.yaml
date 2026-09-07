@@ -1,0 +1,113 @@
+esphome:
+  name: esp-0
+  friendly_name: esp-0
+
+esp32:
+  board: esp32dev
+  framework:
+    type: arduino
+
+# Enable logging
+logger:
+
+# Enable Home Assistant API
+api:
+  encryption:
+    key: "E+fGnSIDa32PZS1BtEtg/LxgFSIk18MbRU0LoJGkMCI="
+
+web_server:
+  
+ota:
+  - platform: esphome
+    password: "87efd583f3dc130f9e0f5cc87faf3921"
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+  # Enable fallback hotspot (captive portal) in case wifi connection fails
+  ap:
+    ssid: "Esp-0 Fallback Hotspot"
+    password: "6vsUxNFivLVV"
+
+captive_portal:
+
+text_sensor:
+
+switch:
+  - platform: gpio
+    name: "woonkamer ontvochtiger"
+    pin: 18
+
+binary_sensor:
+  - platform: gpio
+    name: "woonkamer raam"
+    pin:
+      number: 19
+      inverted: true
+      mode:
+        input: true
+        pullup: true
+
+bluetooth_proxy:
+
+# Example configuration entry
+uart:
+  rx_pin: 16 #rx2
+  tx_pin: 17 #tx2
+  baud_rate: 9600 #if your energy meter is SDM230M or SDM120M than change the baud_rate: 2400
+  stop_bits: 1
+
+# modbus:
+#   id: modbus_sdm
+#   flow_control_pin: 20
+
+# modbus:
+#   - id: modbus_sdm
+#     flow_control_pin:
+#       number: 5
+#       mode:
+#         output: true
+#         input: false
+#         open_drain: false
+#         pullup: false
+#         pulldown: false
+#       inverted: false
+#       ignore_pin_validation_error: false
+#       ignore_strapping_warning: false
+#       drive_strength: 20.0
+#     role: client
+#     send_wait_time: 250ms
+#     disable_crc: false
+
+
+sensor:
+  - platform: sdm_meter
+    phase_a:
+      current:
+        name: "SDM230M Current"
+      voltage:
+        name: "SDM230M Voltage"
+      active_power:
+        name: "SDM230M Power"
+      power_factor:
+        name: "SDM230M Power Factor"
+      apparent_power:
+        name: "SDM230M Apparent Power"
+      reactive_power:
+        name: "SDM230M Reactive Power"
+      phase_angle:
+        name: "SDM230M Phase Angle"
+    frequency:
+      name: "SDM230M Frequency"
+    total_power:
+      name: "SDM230M Total Power"
+    import_active_energy:
+      name: "SDM230M Import Active Energy"
+    export_active_energy:
+      name: "SDM230M Export Active Energy"
+    import_reactive_energy:
+      name: "SDM230M Import Reactive Energy"
+    export_reactive_energy:
+      name: "SDM230M Export Reactive Energy"
+    update_interval: 60s

@@ -1,0 +1,75 @@
+esphome:
+  name: vdmot00
+  friendly_name: vdmot00
+
+esp8266:
+  board: esp01_1m
+
+# Enable logging
+logger:
+
+# Enable Home Assistant API
+api:
+  encryption:
+    key: "+8b7hRbKiv9Qv5d7cVJbawvCK3CpPkPmXxqxo67XxYM="
+
+ota:
+  - platform: esphome
+    password: "74a6d7f5327d5c2e9a66b3ef928f0c02"
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  min_auth_mode: WPA
+  
+  # Enable fallback hotspot (captive portal) in case wifi connection fails
+  ap:
+    ssid: "Vdmot00 Fallback Hotspot"
+    password: "pDAoQgW9jBM0"
+
+captive_portal:
+
+web_server:
+
+#---------------------------------------------------
+external_components:
+  - source: external
+#      components: [ vdmot ]
+
+# Pin configuration for both directions
+output:  
+  - platform: gpio
+    pin: 5
+    id: 'pin_valve_open'
+    inverted: false
+  - platform: gpio
+    pin: 4
+    id: 'pin_valve_close'
+    
+# The main component
+vdmot:
+  output_close_id: pin_valve_close
+  output_open_id: pin_valve_open
+  adc_id: ADC0
+  adc_voltage_id: ADC0
+  #adc_voltage: adc_voltage
+  max_motor_current: 0.10
+  id: vdmot_hubb
+  # The valve component to interact
+  valve:
+    name: motorventiel-00
+    id: motorklep00
+  # Relearn the open close cycle
+  calibrate:
+    name: "kalibreer"
+  maintenance:
+    name: "onderhoud"
+
+# This is the current sensor, we use as input
+sensor:
+  - platform: adc
+    pin: GPIO17
+    id: ADC0
+    name: "motorstroom"
+    update_interval: never #While driving the Ventil Motor, this gets updated continuously. 60s
+

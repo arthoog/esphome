@@ -1,0 +1,36 @@
+esphome:
+  name: testhost
+  friendly_name: z-testhost
+
+# Example configuration entry
+host:
+  mac_address: "cf:35:69:cd:f6:ff"
+
+# esp32:
+#   board: esp32dev
+#   framework:
+#     type: esp-idf
+
+# Enable logging
+logger:
+
+# Enable Home Assistant API
+api:
+  encryption:
+    key: "+QUaO1IDfoONXaAq/SpOINiTJYG0YPbnNEA/dB4brw0="
+
+# ota:
+#   - platform: esphome
+#     password: "664ce319d0d3427d1d67fc4f31fce64b"
+
+# wifi:
+#   ssid: !secret wifi_ssid
+#   password: !secret wifi_password
+
+#   # Enable fallback hotspot (captive portal) in case wifi connection fails
+#   ap:
+#     ssid: "Testhost Fallback Hotspot"
+#     password: "gf4GMQlIs6C2"
+
+# captive_portal:
+

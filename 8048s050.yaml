@@ -1,0 +1,956 @@
+# 2026-08-22 00:13:56
+# + prj/8048s050.paml
+esphome:
+  name: 8048s050
+  friendly_name: 8048S050
+  platformio_options:
+    build_flags: "-DBOARD_HAS_PSRAM"
+    board_build.esp-idf.memory_type: qio_opi
+    board_build.flash_mode: dio
+    board_upload.maximum_ram_size: 524288
+
+esp32:
+  board: esp32-s3-devkitc-1
+  variant: esp32s3
+  flash_size: 16MB
+  framework:
+    type: esp-idf
+    # these versions prevent artifacting
+    # version: 5.3.0
+    # platform_version: 6.8.1
+    # Required to achieve sufficient PSRAM bandwidth
+    sdkconfig_options:
+      COMPILER_OPTIMIZATION_SIZE: y
+      CONFIG_ESP32S3_DEFAULT_CPU_FREQ_240: y
+      CONFIG_ESP32S3_DATA_CACHE_64KB: y
+      CONFIG_ESP32S3_DATA_CACHE_LINE_64B: y
+      CONFIG_SPIRAM_FETCH_INSTRUCTIONS: y
+      CONFIG_SPIRAM_RODATA: y
+      CONFIG_ESPTOOLPY_FLASHSIZE_16MB: y # fix warning about 2mb found
+
+psram:
+  mode: octal
+  speed: 80MHz
+
+logger:
+
+api:
+  encryption:
+    key: 2HgwIsX1+Qkjt3E9C+Wu2Lly8B7zlY+kPS/Z/SBb38U=
+web_server:
+  
+ota:
+  - platform: esphome
+    password: "a6ff650000b981c349d8a30b337c4ec7"
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+  # Enable fallback hotspot (captive portal) in case wifi connection fails
+  ap:
+    ssid: "8048S050 Fallback Hotspot"
+    password: "sB9Q2EJ4dSa8"
+
+captive_portal:
+
+i2c:
+  - sda: 19
+    scl: 20
+    scan: true
+
+output:
+  - id: gpio_backlight_pwm
+    platform: ledc
+    pin: 2
+    frequency: 1220
+
+light:
+  - id: backlight
+    name: Backlight
+    platform: monochromatic
+    output: gpio_backlight_pwm
+    restore_mode: ALWAYS_ON
+
+font:
+  - file: "fontfiles/materialdesignicons-webfont.ttf"
+    id: mdi_42
+    size: 42
+    bpp: 4
+    glyphs: [
+      "\U000F0335", # mdi-lightbulb
+      "\U000F0336", # mdi-lightbulb-outline
+      ]
+  - file: "gfonts://Montserrat@600"
+    id: g_montserrat_96
+    size: 96
+  - file: "gfonts://Ubuntu@700"
+    id: g_ubuntu_96
+    size: 96
+
+
+text_sensor:
+# + --- start text_sensors collector -----------
+  # + --- start inject <prj/lampwidget.paml ---------------
+  - platform: homeassistant
+    id: ts_binnenbol
+    entity_id: light.ikea_e27_binnenbol # <------------------------------
+    on_value:
+      then:
+        - lvgl.widget.update:
+            id: btn_binnenbol
+            state:
+              checked: !lambda return (0 == x.compare(std::string{"on"}));
+              disabled: !lambda return ((0 == x.compare(std::string{"unavailable"})) or (0 == x.compare(std::string{"unknown"})));
+        - lvgl.label.update:
+            id: lbl_binnenbol
+            text: !lambda |-
+              static char buf[10];
+              std::string icon;
+              if (0 == x.compare(std::string{"on"})) {
+                  icon = "\U000F0335";
+              } else {
+                  icon = "\U000F0336";
+              }
+              snprintf(buf, sizeof(buf), "%s", icon.c_str());
+              return buf;
+  # + --- end inject <prj/lampwidget.paml ---------------------
+  # + --- start inject <prj/lampwidget.paml ---------------
+  - platform: homeassistant
+    id: ts_eet_r_1
+    entity_id: light.ikea_spot_eet_raam_1 # <------------------------------
+    on_value:
+      then:
+        - lvgl.widget.update:
+            id: btn_eet_r_1
+            state:
+              checked: !lambda return (0 == x.compare(std::string{"on"}));
+              disabled: !lambda return ((0 == x.compare(std::string{"unavailable"})) or (0 == x.compare(std::string{"unknown"})));
+        - lvgl.label.update:
+            id: lbl_eet_r_1
+            text: !lambda |-
+              static char buf[10];
+              std::string icon;
+              if (0 == x.compare(std::string{"on"})) {
+                  icon = "\U000F0335";
+              } else {
+                  icon = "\U000F0336";
+              }
+              snprintf(buf, sizeof(buf), "%s", icon.c_str());
+              return buf;
+  # + --- end inject <prj/lampwidget.paml ---------------------
+  # + --- start inject <prj/lampwidget.paml ---------------
+  - platform: homeassistant
+    id: ts_eet_r_2
+    entity_id: light.ikea_spot_eet_raam_2 # <------------------------------
+    on_value:
+      then:
+        - lvgl.widget.update:
+            id: btn_eet_r_2
+            state:
+              checked: !lambda return (0 == x.compare(std::string{"on"}));
+              disabled: !lambda return ((0 == x.compare(std::string{"unavailable"})) or (0 == x.compare(std::string{"unknown"})));
+        - lvgl.label.update:
+            id: lbl_eet_r_2
+            text: !lambda |-
+              static char buf[10];
+              std::string icon;
+              if (0 == x.compare(std::string{"on"})) {
+                  icon = "\U000F0335";
+              } else {
+                  icon = "\U000F0336";
+              }
+              snprintf(buf, sizeof(buf), "%s", icon.c_str());
+              return buf;
+  # + --- end inject <prj/lampwidget.paml ---------------------
+  # + --- start inject <prj/lampwidget.paml ---------------
+  - platform: homeassistant
+    id: ts_eet_r_3
+    entity_id: light.ikea_spot_eet_raam_3 # <------------------------------
+    on_value:
+      then:
+        - lvgl.widget.update:
+            id: btn_eet_r_3
+            state:
+              checked: !lambda return (0 == x.compare(std::string{"on"}));
+              disabled: !lambda return ((0 == x.compare(std::string{"unavailable"})) or (0 == x.compare(std::string{"unknown"})));
+        - lvgl.label.update:
+            id: lbl_eet_r_3
+            text: !lambda |-
+              static char buf[10];
+              std::string icon;
+              if (0 == x.compare(std::string{"on"})) {
+                  icon = "\U000F0335";
+              } else {
+                  icon = "\U000F0336";
+              }
+              snprintf(buf, sizeof(buf), "%s", icon.c_str());
+              return buf;
+  # + --- end inject <prj/lampwidget.paml ---------------------
+  # + --- start inject <prj/lampwidget.paml ---------------
+  - platform: homeassistant
+    id: ts_zit_lidlboog
+    entity_id: light.ikea_reep_lidl_lamp # <------------------------------
+    on_value:
+      then:
+        - lvgl.widget.update:
+            id: btn_zit_lidlboog
+            state:
+              checked: !lambda return (0 == x.compare(std::string{"on"}));
+              disabled: !lambda return ((0 == x.compare(std::string{"unavailable"})) or (0 == x.compare(std::string{"unknown"})));
+        - lvgl.label.update:
+            id: lbl_zit_lidlboog
+            text: !lambda |-
+              static char buf[10];
+              std::string icon;
+              if (0 == x.compare(std::string{"on"})) {
+                  icon = "\U000F0335";
+              } else {
+                  icon = "\U000F0336";
+              }
+              snprintf(buf, sizeof(buf), "%s", icon.c_str());
+              return buf;
+  # + --- end inject <prj/lampwidget.paml ---------------------
+  # + --- start inject <prj/lampwidget.paml ---------------
+  - platform: homeassistant
+    id: ts_zit_kleurtjes_geel
+    entity_id: light.ikea_e14_kleurtjes_geel # <------------------------------
+    on_value:
+      then:
+        - lvgl.widget.update:
+            id: btn_zit_kleurtjes_geel
+            state:
+              checked: !lambda return (0 == x.compare(std::string{"on"}));
+              disabled: !lambda return ((0 == x.compare(std::string{"unavailable"})) or (0 == x.compare(std::string{"unknown"})));
+        - lvgl.label.update:
+            id: lbl_zit_kleurtjes_geel
+            text: !lambda |-
+              static char buf[10];
+              std::string icon;
+              if (0 == x.compare(std::string{"on"})) {
+                  icon = "\U000F0335";
+              } else {
+                  icon = "\U000F0336";
+              }
+              snprintf(buf, sizeof(buf), "%s", icon.c_str());
+              return buf;
+  # + --- end inject <prj/lampwidget.paml ---------------------
+  # + --- start inject <prj/lampwidget.paml ---------------
+  - platform: homeassistant
+    id: ts_zit_kleurtjes_blauw
+    entity_id: light.ikea_e14_kleurtjes_blauw # <------------------------------
+    on_value:
+      then:
+        - lvgl.widget.update:
+            id: btn_zit_kleurtjes_blauw
+            state:
+              checked: !lambda return (0 == x.compare(std::string{"on"}));
+              disabled: !lambda return ((0 == x.compare(std::string{"unavailable"})) or (0 == x.compare(std::string{"unknown"})));
+        - lvgl.label.update:
+            id: lbl_zit_kleurtjes_blauw
+            text: !lambda |-
+              static char buf[10];
+              std::string icon;
+              if (0 == x.compare(std::string{"on"})) {
+                  icon = "\U000F0335";
+              } else {
+                  icon = "\U000F0336";
+              }
+              snprintf(buf, sizeof(buf), "%s", icon.c_str());
+              return buf;
+  # + --- end inject <prj/lampwidget.paml ---------------------
+  # + --- start inject <prj/lampwidget.paml ---------------
+  - platform: homeassistant
+    id: ts_zit_kleurtjes_oranje
+    entity_id: light.ikea_e14_kleurtjes_oranje # <------------------------------
+    on_value:
+      then:
+        - lvgl.widget.update:
+            id: btn_zit_kleurtjes_oranje
+            state:
+              checked: !lambda return (0 == x.compare(std::string{"on"}));
+              disabled: !lambda return ((0 == x.compare(std::string{"unavailable"})) or (0 == x.compare(std::string{"unknown"})));
+        - lvgl.label.update:
+            id: lbl_zit_kleurtjes_oranje
+            text: !lambda |-
+              static char buf[10];
+              std::string icon;
+              if (0 == x.compare(std::string{"on"})) {
+                  icon = "\U000F0335";
+              } else {
+                  icon = "\U000F0336";
+              }
+              snprintf(buf, sizeof(buf), "%s", icon.c_str());
+              return buf;
+  # + --- end inject <prj/lampwidget.paml ---------------------
+# + ---  end  text_sensors collector -----------
+
+#  + prj/lamptextsensor.paml
+#      naam: binnenbol
+#      entity_id: light.ikea_e27_binnenbol
+#  + prj/lamptextsensor.paml
+#      naam: eet_r_1
+#      entity_id: light.ikea_spot_eet_raam_1
+#  + prj/lamptextsensor.paml
+#      naam: eet_r_2
+#      entity_id: light.ikea_spot_eet_raam_2
+#  + prj/lamptextsensor.paml
+#      naam: eet_r_3
+#      entity_id: light.ikea_spot_eet_raam_3
+
+  # temperatuur
+  - platform: homeassistant
+    id: ts_buitentemp #ts_${naam}
+    entity_id: sensor.lumi_weer_buiten_temperature #${entity_id} # <------------------------------
+    on_value:
+      then:
+        - lvgl.label.update:
+            id: lbl_buitentemp
+            text: !lambda |-
+              ESP_LOGD("update", "ts_buitentemp %s", x.c_str());
+              // ESP_LOGD("update", "ts_buitentemp %x %x %x %x %x", x[0], x[1], x[2], x[3], x[4]);
+              static char buf[12];
+              snprintf(buf, sizeof(buf), "%s°C", x.c_str()); //werkt
+              ESP_LOGD("buf", "ts_buitentemp %s", buf);
+              for(int i=0; i<sizeof(buf); i++) 
+                if (buf[i]=='.') buf[i]=',';
+              return buf;
+  - platform: homeassistant
+    id: ts_binnentemp
+    entity_id: sensor.lumi_weer_binnen_temperature #${entity_id} # <------------------------------
+    on_value:
+      then:
+        - lvgl.label.update:
+            id: lbl_binnentemp
+            text: !lambda |-
+              static char buf1[12];
+              snprintf(buf1, sizeof(buf1), "%s°C", x.c_str()); //werkt
+              for(int i=0; i<sizeof(buf1); i++) 
+                if (buf1[i]=='.') buf1[i]=',';
+              return buf1;
+
+# text_sensor:
+  - platform: homeassistant
+    id: displaytekst
+    entity_id: input_text.displaytekst
+    on_value:
+      then:
+        lvgl.label.update:
+          id: dpt
+          text:
+            !lambda return x;
+
+number:
+# + --- start numbers collector -----------
+# + ---  end  numbers collector -----------
+  - platform: homeassistant
+    entity_id: 'input_number.displayslider'
+    id: displayslider
+    on_value:
+      # - logger.log:
+      #     format: "Slider value is: %.0f"
+      #     args: [ 'x' ]
+      then:
+        - lvgl.slider.update:
+            id: slider_id
+            value:
+              !lambda return x;
+        - lvgl.slider.update:
+            id: slider_id3
+            value:
+              !lambda return x;
+
+touchscreen:
+  - id: main_touchscreen
+    platform: gt911
+    address: 0x5D
+    update_interval: 16ms
+    #transform:
+    #  swap_xy: true
+    #  mirror_y: true
+    # reset_pin: 38
+
+display:
+  - id: main_display
+    platform: rpi_dpi_rgb
+    dimensions:
+      width: 800
+      height: 480
+    color_order: RGB
+    de_pin: 40
+    hsync_pin: 39
+    vsync_pin: 41
+    pclk_pin: 42
+    pclk_inverted: true
+    pclk_frequency: 14MHz # unsure about this
+    hsync_front_porch: 8
+    hsync_pulse_width: 4
+    hsync_back_porch: 8
+    vsync_front_porch: 8
+    vsync_pulse_width: 4
+    vsync_back_porch: 8
+    data_pins:
+      red: [45, 48, 47, 21, 14]
+      green: [5, 6, 7, 15, 16, 4]
+      blue: [8, 3, 46, 9, 1]
+    update_interval: never
+    auto_clear_enabled: false #moet af bij lvgl
+
+#======================================================================================
+lvgl:
+  #rotation: 90
+  style_definitions:
+    - id: header_footer
+      bg_color: 0x2F8CD8
+      bg_grad_color: 0x005782
+      bg_grad_dir: VER
+      bg_opa: COVER
+      border_opa: TRANSP
+      radius: 0
+      pad_all: 0
+      pad_row: 0
+      pad_column: 0
+      border_color: 0x0077b3
+      text_color: 0xFFFFFF
+      width: 100%
+      height: 60
+      text_font: montserrat_28
+
+  top_layer:
+    widgets:
+      - buttonmatrix:
+          align: bottom_mid
+          styles: header_footer
+          pad_all: 0
+          outline_width: 0
+          id: top_layer
+          items:
+            styles: header_footer
+          rows:
+            - buttons:
+              - id: page_prev
+                text: "\uF053"
+                on_press:
+                  then:
+                    lvgl.page.previous:
+              - id: page_home
+                text: "\uF015"
+                on_press:
+                  then:
+                    lvgl.page.show: page0
+              - id: page_next
+                text: "\uF054"
+                on_press:
+                  then:
+                    lvgl.page.next:
+
+  pages:
+#------------------------
+    - id: page0
+      widgets:
+        # + prj/header.paml
+        - obj:
+            align: TOP_MID
+            styles: header_footer
+            widgets:
+              - label:
+                  text: "thuis"
+                  align: CENTER
+                  text_align: CENTER
+                  text_color: 0xFFFFFF
+        # + --- end ---------------------
+        - obj:
+            x: 0
+            y: 60
+            width: 800
+            height: 360 # 480 - 60 - 60
+            border_width: 0
+            radius: 0
+            bg_color: 0xe0e0e0 #!lambda return rgb(240,240,240)
+            layout: # enable the FLEX layout for the children widgets
+              type: FLEX
+              flex_flow: ROW_WRAP # the order of the widgets starts top left
+              # flex_align_main: CENTER # moi
+              # flex_align_cross: CENTER # they should be centered
+            widgets:
+              # + prj/lampwidget.paml
+              - obj:
+                  width: 140
+                  bg_color: 0xd0d0d0
+                  layout:
+                    type: FLEX
+                    flex_flow: COLUMN
+                  widgets:
+                    - label:
+                        text: "binnenbol"
+                        text_font: montserrat_20
+                    - button:
+                        # align: CENTER
+                        width: 90
+                        height: 50
+                        checkable: true
+                        id: btn_binnenbol
+                        widgets:
+                          - label:
+                              id: lbl_binnenbol
+                              align: CENTER
+                              text_font: mdi_42
+                              text: "\U000F0336" # mdi-lightbulb-outline
+                        on_short_click:
+                          - homeassistant.action:
+                              action: light.toggle
+                              data:
+                                entity_id: light.ikea_e27_binnenbol
+                    - slider:
+                        id: slider_id_binnenbol
+                        # align: CENTER
+                        width: 100%
+                        value: 0
+                        min_value: 0
+                        max_value: 100
+              # + --- end ---------------------
+
+              # + prj/lampwidget.paml
+              - obj:
+                  width: 140
+                  bg_color: 0xd0d0d0
+                  layout:
+                    type: FLEX
+                    flex_flow: COLUMN
+                  widgets:
+                    - label:
+                        text: "eet r 1"
+                        text_font: montserrat_20
+                    - button:
+                        # align: CENTER
+                        width: 90
+                        height: 50
+                        checkable: true
+                        id: btn_eet_r_1
+                        widgets:
+                          - label:
+                              id: lbl_eet_r_1
+                              align: CENTER
+                              text_font: mdi_42
+                              text: "\U000F0336" # mdi-lightbulb-outline
+                        on_short_click:
+                          - homeassistant.action:
+                              action: light.toggle
+                              data:
+                                entity_id: light.ikea_spot_eet_raam_1
+                    - slider:
+                        id: slider_id_eet_r_1
+                        # align: CENTER
+                        width: 100%
+                        value: 0
+                        min_value: 0
+                        max_value: 100
+              # + --- end ---------------------
+
+              # + prj/lampwidget.paml
+              - obj:
+                  width: 140
+                  bg_color: 0xd0d0d0
+                  layout:
+                    type: FLEX
+                    flex_flow: COLUMN
+                  widgets:
+                    - label:
+                        text: "eet r 2"
+                        text_font: montserrat_20
+                    - button:
+                        # align: CENTER
+                        width: 90
+                        height: 50
+                        checkable: true
+                        id: btn_eet_r_2
+                        widgets:
+                          - label:
+                              id: lbl_eet_r_2
+                              align: CENTER
+                              text_font: mdi_42
+                              text: "\U000F0336" # mdi-lightbulb-outline
+                        on_short_click:
+                          - homeassistant.action:
+                              action: light.toggle
+                              data:
+                                entity_id: light.ikea_spot_eet_raam_2
+                    - slider:
+                        id: slider_id_eet_r_2
+                        # align: CENTER
+                        width: 100%
+                        value: 0
+                        min_value: 0
+                        max_value: 100
+              # + --- end ---------------------
+
+              # + prj/lampwidget.paml
+              - obj:
+                  width: 140
+                  bg_color: 0xd0d0d0
+                  layout:
+                    type: FLEX
+                    flex_flow: COLUMN
+                  widgets:
+                    - label:
+                        text: "eet r 3"
+                        text_font: montserrat_20
+                    - button:
+                        # align: CENTER
+                        width: 90
+                        height: 50
+                        checkable: true
+                        id: btn_eet_r_3
+                        widgets:
+                          - label:
+                              id: lbl_eet_r_3
+                              align: CENTER
+                              text_font: mdi_42
+                              text: "\U000F0336" # mdi-lightbulb-outline
+                        on_short_click:
+                          - homeassistant.action:
+                              action: light.toggle
+                              data:
+                                entity_id: light.ikea_spot_eet_raam_3
+                    - slider:
+                        id: slider_id_eet_r_3
+                        # align: CENTER
+                        width: 100%
+                        value: 0
+                        min_value: 0
+                        max_value: 100
+              # + --- end ---------------------
+
+              # + prj/lampwidget.paml
+              - obj:
+                  width: 140
+                  bg_color: 0xd0d0d0
+                  layout:
+                    type: FLEX
+                    flex_flow: COLUMN
+                  widgets:
+                    - label:
+                        text: "zit lidlboog"
+                        text_font: montserrat_20
+                    - button:
+                        # align: CENTER
+                        width: 90
+                        height: 50
+                        checkable: true
+                        id: btn_zit_lidlboog
+                        widgets:
+                          - label:
+                              id: lbl_zit_lidlboog
+                              align: CENTER
+                              text_font: mdi_42
+                              text: "\U000F0336" # mdi-lightbulb-outline
+                        on_short_click:
+                          - homeassistant.action:
+                              action: light.toggle
+                              data:
+                                entity_id: light.ikea_reep_lidl_lamp
+                    - slider:
+                        id: slider_id_zit_lidlboog
+                        # align: CENTER
+                        width: 100%
+                        value: 0
+                        min_value: 0
+                        max_value: 100
+              # + --- end ---------------------
+
+              # + prj/lampwidget.paml
+              - obj:
+                  width: 140
+                  bg_color: 0xd0d0d0
+                  layout:
+                    type: FLEX
+                    flex_flow: COLUMN
+                  widgets:
+                    - label:
+                        text: "zit kleurtjes geel"
+                        text_font: montserrat_20
+                    - button:
+                        # align: CENTER
+                        width: 90
+                        height: 50
+                        checkable: true
+                        id: btn_zit_kleurtjes_geel
+                        widgets:
+                          - label:
+                              id: lbl_zit_kleurtjes_geel
+                              align: CENTER
+                              text_font: mdi_42
+                              text: "\U000F0336" # mdi-lightbulb-outline
+                        on_short_click:
+                          - homeassistant.action:
+                              action: light.toggle
+                              data:
+                                entity_id: light.ikea_e14_kleurtjes_geel
+                    - slider:
+                        id: slider_id_zit_kleurtjes_geel
+                        # align: CENTER
+                        width: 100%
+                        value: 0
+                        min_value: 0
+                        max_value: 100
+              # + --- end ---------------------
+
+              # + prj/lampwidget.paml
+              - obj:
+                  width: 140
+                  bg_color: 0xd0d0d0
+                  layout:
+                    type: FLEX
+                    flex_flow: COLUMN
+                  widgets:
+                    - label:
+                        text: "zit kleurtjes blauw"
+                        text_font: montserrat_20
+                    - button:
+                        # align: CENTER
+                        width: 90
+                        height: 50
+                        checkable: true
+                        id: btn_zit_kleurtjes_blauw
+                        widgets:
+                          - label:
+                              id: lbl_zit_kleurtjes_blauw
+                              align: CENTER
+                              text_font: mdi_42
+                              text: "\U000F0336" # mdi-lightbulb-outline
+                        on_short_click:
+                          - homeassistant.action:
+                              action: light.toggle
+                              data:
+                                entity_id: light.ikea_e14_kleurtjes_blauw
+                    - slider:
+                        id: slider_id_zit_kleurtjes_blauw
+                        # align: CENTER
+                        width: 100%
+                        value: 0
+                        min_value: 0
+                        max_value: 100
+              # + --- end ---------------------
+
+              # + prj/lampwidget.paml
+              - obj:
+                  width: 140
+                  bg_color: 0xd0d0d0
+                  layout:
+                    type: FLEX
+                    flex_flow: COLUMN
+                  widgets:
+                    - label:
+                        text: "zit kleurtjes oranje"
+                        text_font: montserrat_20
+                    - button:
+                        # align: CENTER
+                        width: 90
+                        height: 50
+                        checkable: true
+                        id: btn_zit_kleurtjes_oranje
+                        widgets:
+                          - label:
+                              id: lbl_zit_kleurtjes_oranje
+                              align: CENTER
+                              text_font: mdi_42
+                              text: "\U000F0336" # mdi-lightbulb-outline
+                        on_short_click:
+                          - homeassistant.action:
+                              action: light.toggle
+                              data:
+                                entity_id: light.ikea_e14_kleurtjes_oranje
+                    - slider:
+                        id: slider_id_zit_kleurtjes_oranje
+                        # align: CENTER
+                        width: 100%
+                        value: 0
+                        min_value: 0
+                        max_value: 100
+              # + --- end ---------------------
+
+#------------------------
+    - id: page1
+      widgets:
+        # + prj/header.paml
+        - obj:
+            align: TOP_MID
+            styles: header_footer
+            widgets:
+              - label:
+                  text: "pagina 1"
+                  align: CENTER
+                  text_align: CENTER
+                  text_color: 0xFFFFFF
+        # + --- end ---------------------
+        - obj:
+            # align: TOP_MID
+            x: 0
+            y: 60
+            width: 800
+            height: 360 # 480 - 60 - 60
+            # opa: TRANSP 
+            border_width: 0
+            radius: 0
+            bg_color: 0xe0e0e0 #!lambda return rgb(240,240,240)
+            layout: # enable the FLEX layout for the children widgets
+              type: FLEX
+              flex_flow: COLUMN # the order of the widgets starts top left
+              # flex_align_main: CENTER # moi
+              # flex_align_cross: CENTER # they should be centered
+            widgets:
+              - label:
+                  id: hoi
+                  align: CENTER
+                  text_font: montserrat_24
+                  text: 'Hoi planeetje!'
+              - label:
+                  id: dpt
+                  text_font: montserrat_48
+                  text: 'START' # !lambda return id(displaytekst).state;
+              - label:
+                  id: mooimooimooi
+                  align: CENTER
+                  text: 'Wat een mooi display!'
+              - slider:
+                  # x: 10
+                  # y: 10
+                  width: 160
+                  id: slider_id
+                  align: CENTER
+                  value: 0
+                  min_value: 0
+                  max_value: 100
+                  on_release:
+                    - homeassistant.action:
+                        action: input_number.set_value
+                        data:
+                          entity_id: input_number.displayslider
+                          value: !lambda return int(x);
+                    - logger.log:
+                        format: "Slider value is: %.0f"
+                        args: [ 'x' ]
+              - label:
+                  id: lbl_buitentemp
+                  text_font: g_montserrat_96
+                  text: '... ...' 
+              - label:
+                  id: lbl_binnentemp
+                  text_font: g_ubuntu_96
+                  text: '... ...' 
+
+#------------------------
+    - id: page2
+      widgets:
+        # + prj/header.paml
+        - obj:
+            align: TOP_MID
+            styles: header_footer
+            widgets:
+              - label:
+                  text: "pagina 2"
+                  align: CENTER
+                  text_align: CENTER
+                  text_color: 0xFFFFFF
+        # + --- end ---------------------
+        - obj:
+            # align: TOP_MID
+            x: 0
+            y: 60
+            width: 800
+            height: 360 # 480 - 60 - 60
+            opa: 1
+            border_width: 0
+            radius: 0
+            layout:
+              type: grid
+              grid_row_align: end
+              grid_rows: [25px, fr(1), content]
+              grid_columns: [160, fr(1), fr(1)]
+              pad_row: 6px
+              pad_column: 0
+            widgets:
+              - label:
+                  id: hellow2
+                  grid_cell_row_pos: 2
+                  grid_cell_column_pos: 2
+                  align: CENTER
+                  text_font: montserrat_18
+                  text: 'Hallo bolleke!'
+              - label:
+                  id: byecruel2
+                  grid_cell_row_pos: 1
+                  grid_cell_column_pos: 1
+                  align: CENTER
+                  text_font: montserrat_18
+                  text_color: 3
+                  text: 'Wat een mooi scherm!'
+              - label:
+                  id: byecruel3
+                  grid_cell_row_pos: 0
+                  grid_cell_column_pos: 0
+                  align: CENTER
+                  # text_font: montserrat_18
+                  # text_color: 3
+                  text: '0 - 0'
+#------------------------
+    - id: page3
+      widgets:
+        - obj:
+            # align: TOP_MID
+            x: 0
+            y: 60
+            styles: header_footer
+            widgets:
+              - label:
+                  text: "pagina 3"
+                  align: CENTER
+                  text_align: CENTER
+                  text_color: 0xFFFFFF
+        - obj:
+            align: TOP_LEFT
+            width: 240
+            height: 400
+            border_width: 4
+            radius: 16
+            bg_color: 0xe0e0e0 #!lambda return rgb(240,240,240)
+            layout: # enable the FLEX layout for the children widgets
+              type: FLEX
+              flex_flow: COLUMN # the order of the widgets starts top left
+              # flex_align_main: CENTER # moi
+              # flex_align_cross: CENTER # they should be centered
+            widgets:
+              - label:
+                  id: hellow3
+                  align: CENTER
+                  text_font: montserrat_18
+                  text: 'Hoi planeetje!'
+              - label:
+                  id: dpt3
+                  text_font: montserrat_48
+                  text: 'START' # !lambda return id(displaytekst).state;
+              - label:
+                  id: byecruel33
+                  align: CENTER
+                  text: 'Wat een mooi scherm!'
+              - slider:
+                  # x: 10
+                  # y: 10
+                  width: 160
+                  id: slider_id3
+                  align: CENTER
+                  value: 0
+                  min_value: 0
+                  max_value: 100
+                  on_release:
+                    - homeassistant.action:
+                        action: input_number.set_value
+                        data:
+                          entity_id: input_number.displayslider
+                          value: !lambda return int(x);
+                    - logger.log:
+                        format: "Slider value is: %.0f"
+                        args: [ 'x' ]
+
+#------------------------
+# + --- end ---------------------

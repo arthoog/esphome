@@ -1,0 +1,84 @@
+esphome:
+  name: picoled
+  friendly_name: picoled
+
+rp2:
+  board: rpipicow
+
+# Enable logging
+logger:
+
+# Enable Home Assistant API
+api:
+  encryption:
+    key: "AztfoitO2ysfXpAcq1e5fYYxKrgFNZvmJ+7i7jnwrSo="
+
+ota:
+  - platform: esphome
+    password: "c7a90e55108f5feb03c59bf407b7f73b"
+
+wifi:
+  ssid: !secret 'wifi_ssid'
+  password: !secret 'wifi_password'
+  use_address: 192.168.1.138
+
+  # Enable fallback hotspot in case wifi connection fails
+  # ap:
+  #   ssid: "Picoled Fallback Hotspot"
+  #   password: "viLmha0EYOFW"
+    
+light:
+  - platform: rp2040_pio_led_strip
+    name: picoledlint
+    id: led_strip
+    pin: GPIO15
+    num_leds: 50
+    pio: 0
+    channel_colors: RGB
+    # chipset: WS2812B
+    bit0_high: 0.25us #220..380ns
+    bit1_high: 0.75us #580..1000ns
+    bit0_low: 0.75us #580..1000ns
+    bit1_low: 0.25us #220..420ns
+    effects:
+      - addressable_lambda:
+          name: "hsv regenboog"
+          update_interval: 10ms
+          lambda: |-
+            static const float steps = 1000;     // Change to make it take longer.
+            static uint32_t position = 0;
+            for (int i = 0; i < it.size(); i++) {
+              int fase = i*255/it.size();
+              uint32_t hue = static_cast<uint32_t>(int(position*256/steps + fase)%256 * 255.0);
+              it[i] = ESPHSVColor(hue, 255, 255);
+              }
+            position++;
+            if (position > steps) position = 0;      
+      - addressable_lambda:
+          name: "hsv regenboog mono"
+          update_interval: 200ms
+          lambda: |-
+            static const float steps = 150;     // Change to make it take longer.
+            static uint32_t position = 0;
+            uint32_t hue = static_cast<uint32_t>(position / steps * 255.0);
+            it.all() = ESPHSVColor(hue, 255, 255); // alle dezelfde kleur
+            position++;
+            if (position > steps) position = 0;      
+      - addressable_rainbow: 
+          name: regenboog
+          speed: 5
+          width: 50
+      - addressable_fireworks: 
+          name: vuur
+          update_interval: 32ms
+          spark_probability: 0.4
+          use_random_color: false
+          fade_out_rate: 120
+      - addressable_random_twinkle: 
+          name: twinky
+          progress_interval: 32ms
+          twinkle_probability: 5%
+      - addressable_random_twinkle: 
+          name: twinkytraag
+          progress_interval: 128ms
+          twinkle_probability: 20%

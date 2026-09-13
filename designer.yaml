@@ -430,7 +430,7 @@ script:
           condition:
             lambda: 'return id(initial_sensor_sync_pending);'
           then:
-            - logger.log: "ESPHome Designer build: sig=1a59e5aa mode=lvgl pages=3 widgets=11 types=label:4,lvgl_button:1,lvgl_label:1,sensor_text:2,template_nav_bar:3"
+            - logger.log: "ESPHome Designer build: sig=4ee9ac5b mode=lvgl pages=3 widgets=11 types=label:4,lvgl_button:1,lvgl_label:1,sensor_text:2,template_nav_bar:3"
             - logger.log: "OTA hint: if this build line does not match the YAML header, the device booted a different image or rolled back."
             - logger.log: "Waiting 5s for initial sensor updates..."
             - delay: 5s
@@ -695,7 +695,7 @@ lvgl:
             id: w_mu003ajoir116
             bg_color: "0x8BAA96"
             border_width: 4
-            height: 40
+            height: 96
             on_click:
               -
                 homeassistant.action:
@@ -709,7 +709,7 @@ lvgl:
                   text: "klik"
                   text_color: "0x000000"
                   text_font: font_roboto_400_24
-            width: 120
+            width: 171
             x: 258
             y: 73
         - label:

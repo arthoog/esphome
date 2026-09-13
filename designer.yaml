@@ -66,7 +66,7 @@ touchscreen:
     address: 0x5D
     update_interval: 16ms
     transform:
-      swap_xy: true
+      swap_xy: false #was true
       mirror_x: false
       mirror_y: true
     on_release:

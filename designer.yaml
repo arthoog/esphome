@@ -183,8 +183,8 @@ binary_sensor:
     touchscreen_id: my_touchscreen
     x_min: 21
     x_max: 273
-    y_min: 340
-    y_max: 462
+    y_min: 335
+    y_max: 457
     on_press:
       - if:
           condition:
@@ -199,8 +199,8 @@ binary_sensor:
     touchscreen_id: my_touchscreen
     x_min: 273
     x_max: 525
-    y_min: 340
-    y_max: 462
+    y_min: 335
+    y_max: 457
     on_press:
       - if:
           condition:
@@ -215,8 +215,8 @@ binary_sensor:
     touchscreen_id: my_touchscreen
     x_min: 525
     x_max: 777
-    y_min: 340
-    y_max: 462
+    y_min: 335
+    y_max: 457
     on_press:
       - if:
           condition:
@@ -279,8 +279,8 @@ binary_sensor:
     touchscreen_id: my_touchscreen
     x_min: 38
     x_max: 195
-    y_min: 301
-    y_max: 442
+    y_min: 305
+    y_max: 446
     on_press:
       - if:
           condition:
@@ -289,14 +289,14 @@ binary_sensor:
             - lambda: 'id(last_touch_time) = millis();'
             - script.execute:
                 id: change_page_to
-                target_page: 1
+                target_page: !lambda 'return id(display_page) - 1;'
   - platform: touchscreen
     id: nav_home_w_mtzpz0ufl98fk
     touchscreen_id: my_touchscreen
     x_min: 195
     x_max: 352
-    y_min: 301
-    y_max: 442
+    y_min: 305
+    y_max: 446
     on_press:
       - if:
           condition:
@@ -306,6 +306,12 @@ binary_sensor:
             - script.execute:
                 id: change_page_to
                 target_page: 0
+
+switch:
+  - platform: homeassistant
+    id: light_ikea_e27_binnenbol
+    entity_id: light.ikea_e27_binnenbol
+    internal: true
 
 font:
   - file:
@@ -347,6 +353,15 @@ font:
   - file:
       type: gfonts
       family: "Roboto"
+      weight: 400
+      italic: false
+    id: font_roboto_400_24
+    size: 24
+    glyphsets: [GF_Latin_Kernel]
+    ignore_missing_glyphs: true
+  - file:
+      type: gfonts
+      family: "Roboto"
       weight: 600
       italic: false
     id: font_roboto_600_20
@@ -356,10 +371,6 @@ font:
   - file: "fonts/materialdesignicons-webfont.ttf"
     id: font_material_design_icons_400_36
     size: 36
-    glyphs: ["\U000F0141", "\U000F0142", "\U000F02DC"]
-  - file: "fonts/materialdesignicons-webfont.ttf"
-    id: font_material_design_icons_400_24
-    size: 24
     glyphs: ["\U000F0141", "\U000F0142", "\U000F02DC"]
 
 script:
@@ -419,7 +430,7 @@ script:
           condition:
             lambda: 'return id(initial_sensor_sync_pending);'
           then:
-            - logger.log: "ESPHome Designer build: sig=ef336dc9 mode=lvgl pages=3 widgets=9 types=label:4,sensor_text:2,template_nav_bar:3"
+            - logger.log: "ESPHome Designer build: sig=1a59e5aa mode=lvgl pages=3 widgets=11 types=label:4,lvgl_button:1,lvgl_label:1,sensor_text:2,template_nav_bar:3"
             - logger.log: "OTA hint: if this build line does not match the YAML header, the device booted a different image or rolled back."
             - logger.log: "Waiting 5s for initial sensor updates..."
             - delay: 5s
@@ -578,7 +589,7 @@ lvgl:
                   width: 52
             width: 758
             x: 21
-            y: 340
+            y: 335
     - id: page_1
       widgets:
         - obj:
@@ -615,8 +626,8 @@ lvgl:
                         align: center
                         text: "\U000F0141"
                         text_color: "0x000000"
-                        text_font: font_material_design_icons_400_24
-                  width: 40
+                        text_font: font_material_design_icons_400_36
+                  width: 52
               -
                 button:
                   bg_opa: transp
@@ -639,8 +650,8 @@ lvgl:
                         align: center
                         text: "\U000F02DC"
                         text_color: "0x000000"
-                        text_font: font_material_design_icons_400_24
-                  width: 40
+                        text_font: font_material_design_icons_400_36
+                  width: 52
               -
                 button:
                   bg_opa: transp
@@ -663,8 +674,8 @@ lvgl:
                         align: center
                         text: "\U000F0142"
                         text_color: "0x000000"
-                        text_font: font_material_design_icons_400_24
-                  width: 40
+                        text_font: font_material_design_icons_400_36
+                  width: 52
             width: 758
             x: 21
             y: 283
@@ -680,6 +691,38 @@ lvgl:
             width: 116
             x: 77
             y: 75
+        - button:
+            id: w_mu003ajoir116
+            bg_color: "0x8BAA96"
+            border_width: 4
+            height: 40
+            on_click:
+              -
+                homeassistant.action:
+                  action: homeassistant.turn_on
+                  data:
+                    entity_id: light.ikea_e27_binnenbol
+            widgets:
+              -
+                label:
+                  align: center
+                  text: "klik"
+                  text_color: "0x000000"
+                  text_font: font_roboto_400_24
+            width: 120
+            x: 258
+            y: 73
+        - label:
+            id: w_mu007778faldx
+            border_side: none
+            height: 40
+            radius: 0
+            text: "binnenbol"
+            text_color: "0x000000"
+            text_font: font_roboto_400_20
+            width: 120
+            x: 258
+            y: 35
     - id: page_2
       widgets:
         - label:
@@ -720,7 +763,7 @@ lvgl:
                     -
                       script.execute:
                         id: change_page_to
-                        target_page: 1
+                        target_page: !lambda 'return id(display_page) - 1;'
                   pad_all: 0
                   radius: 0
                   widgets:
@@ -757,4 +800,4 @@ lvgl:
                   width: 52
             width: 314
             x: 38
-            y: 301
+            y: 305

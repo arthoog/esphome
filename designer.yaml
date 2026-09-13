@@ -141,6 +141,10 @@ globals:
     type: bool
     restore_value: false
     initial_value: 'true'
+  - id: last_touch_time
+    type: uint32_t
+    restore_value: false
+    initial_value: '0'
   - id: last_page_switch_time
     type: uint32_t
     restore_value: false
@@ -173,6 +177,152 @@ text_sensor:
         - lvgl.widget.refresh: w_mtyxuucppjk5g
     internal: true
 
+binary_sensor:
+  - platform: touchscreen
+    id: nav_prev_w_mtzpn9n56adq6
+    touchscreen_id: my_touchscreen
+    x_min: 21
+    x_max: 273
+    y_min: 419
+    y_max: 459
+    on_press:
+      - if:
+          condition:
+            lambda: 'return id(display_page) == 0 && (millis() - id(last_touch_time) > 2000);'
+          then:
+            - lambda: 'id(last_touch_time) = millis();'
+            - script.execute:
+                id: change_page_to
+                target_page: !lambda 'return id(display_page) - 1;'
+  - platform: touchscreen
+    id: nav_home_w_mtzpn9n56adq6
+    touchscreen_id: my_touchscreen
+    x_min: 273
+    x_max: 525
+    y_min: 419
+    y_max: 459
+    on_press:
+      - if:
+          condition:
+            lambda: 'return id(display_page) == 0 && (millis() - id(last_touch_time) > 2000);'
+          then:
+            - lambda: 'id(last_touch_time) = millis();'
+            - script.execute:
+                id: change_page_to
+                target_page: 0
+  - platform: touchscreen
+    id: nav_next_w_mtzpn9n56adq6
+    touchscreen_id: my_touchscreen
+    x_min: 525
+    x_max: 777
+    y_min: 419
+    y_max: 459
+    on_press:
+      - if:
+          condition:
+            lambda: 'return id(display_page) == 0 && (millis() - id(last_touch_time) > 2000);'
+          then:
+            - lambda: 'id(last_touch_time) = millis();'
+            - script.execute:
+                id: change_page_to
+                target_page: !lambda 'return id(display_page) + 1;'
+  - platform: touchscreen
+    id: nav_prev_w_mtzpy8k7hjbx3
+    touchscreen_id: my_touchscreen
+    x_min: 31
+    x_max: 283
+    y_min: 429
+    y_max: 469
+    on_press:
+      - if:
+          condition:
+            lambda: 'return id(display_page) == 1 && (millis() - id(last_touch_time) > 2000);'
+          then:
+            - lambda: 'id(last_touch_time) = millis();'
+            - script.execute:
+                id: change_page_to
+                target_page: !lambda 'return id(display_page) - 1;'
+  - platform: touchscreen
+    id: nav_home_w_mtzpy8k7hjbx3
+    touchscreen_id: my_touchscreen
+    x_min: 283
+    x_max: 535
+    y_min: 429
+    y_max: 469
+    on_press:
+      - if:
+          condition:
+            lambda: 'return id(display_page) == 1 && (millis() - id(last_touch_time) > 2000);'
+          then:
+            - lambda: 'id(last_touch_time) = millis();'
+            - script.execute:
+                id: change_page_to
+                target_page: 0
+  - platform: touchscreen
+    id: nav_next_w_mtzpy8k7hjbx3
+    touchscreen_id: my_touchscreen
+    x_min: 535
+    x_max: 787
+    y_min: 429
+    y_max: 469
+    on_press:
+      - if:
+          condition:
+            lambda: 'return id(display_page) == 1 && (millis() - id(last_touch_time) > 2000);'
+          then:
+            - lambda: 'id(last_touch_time) = millis();'
+            - script.execute:
+                id: change_page_to
+                target_page: !lambda 'return id(display_page) + 1;'
+  - platform: touchscreen
+    id: nav_prev_w_mtzpz0ufl98fk
+    touchscreen_id: my_touchscreen
+    x_min: 31
+    x_max: 283
+    y_min: 429
+    y_max: 469
+    on_press:
+      - if:
+          condition:
+            lambda: 'return id(display_page) == 2 && (millis() - id(last_touch_time) > 2000);'
+          then:
+            - lambda: 'id(last_touch_time) = millis();'
+            - script.execute:
+                id: change_page_to
+                target_page: !lambda 'return id(display_page) - 1;'
+  - platform: touchscreen
+    id: nav_home_w_mtzpz0ufl98fk
+    touchscreen_id: my_touchscreen
+    x_min: 283
+    x_max: 535
+    y_min: 429
+    y_max: 469
+    on_press:
+      - if:
+          condition:
+            lambda: 'return id(display_page) == 2 && (millis() - id(last_touch_time) > 2000);'
+          then:
+            - lambda: 'id(last_touch_time) = millis();'
+            - script.execute:
+                id: change_page_to
+                target_page: 0
+  - platform: touchscreen
+    id: nav_next_w_mtzpz0ufl98fk
+    touchscreen_id: my_touchscreen
+    x_min: 535
+    x_max: 787
+    y_min: 429
+    y_max: 469
+    on_press:
+      - if:
+          condition:
+            lambda: 'return id(display_page) == 2 && (millis() - id(last_touch_time) > 2000);'
+          then:
+            - lambda: 'id(last_touch_time) = millis();'
+            - script.execute:
+                id: change_page_to
+                target_page: !lambda 'return id(display_page) + 1;'
+
 font:
   - file:
       type: gfonts
@@ -195,12 +345,34 @@ font:
   - file:
       type: gfonts
       family: "Roboto"
+      weight: 700
+      italic: false
+    id: font_roboto_700_14
+    size: 14
+    glyphsets: [GF_Latin_Kernel]
+    ignore_missing_glyphs: true
+  - file:
+      type: gfonts
+      family: "Roboto"
+      weight: 700
+      italic: false
+    id: font_roboto_700_20
+    size: 20
+    glyphsets: [GF_Latin_Kernel]
+    ignore_missing_glyphs: true
+  - file:
+      type: gfonts
+      family: "Roboto"
       weight: 600
       italic: false
     id: font_roboto_600_20
     size: 20
     glyphsets: [GF_Latin_Kernel]
     ignore_missing_glyphs: true
+  - file: "fonts/materialdesignicons-webfont.ttf"
+    id: font_material_design_icons_400_24
+    size: 24
+    glyphs: ["\U000F0141", "\U000F0142", "\U000F02DC"]
 
 script:
   - id: change_page_to
@@ -208,7 +380,7 @@ script:
       target_page: int
     then:
       - lambda: |-
-          int pages_count = 2;
+          int pages_count = 3;
           int target = target_page;
           while (target < 0) target += pages_count;
           target %= pages_count;
@@ -237,6 +409,11 @@ script:
             lambda: 'return id(display_page) == 1;'
           then:
             - lvgl.page.show: page_1
+      - if:
+          condition:
+            lambda: 'return id(display_page) == 2;'
+          then:
+            - lvgl.page.show: page_2
 
   - id: manage_run_and_sleep
     mode: restart
@@ -254,7 +431,7 @@ script:
           condition:
             lambda: 'return id(initial_sensor_sync_pending);'
           then:
-            - logger.log: "ESPHome Designer build: sig=4fde7321 mode=lvgl pages=2 widgets=3 types=label:1,sensor_text:2"
+            - logger.log: "ESPHome Designer build: sig=3b8b8d01 mode=lvgl pages=3 widgets=9 types=label:4,sensor_text:2,template_nav_bar:3"
             - logger.log: "OTA hint: if this build line does not match the YAML header, the device booted a different image or rolled back."
             - logger.log: "Waiting 5s for initial sensor updates..."
             - delay: 5s
@@ -293,13 +470,13 @@ lvgl:
             y: 240
         - label:
             id: w_mtyxuucppjk5g
-            bg_color: "0xAFACAF"
+            bg_color: "0xAFACAE"
             height: 51
             text: !lambda |-
               return str_sprintf("%s", id(input_text_displaytekst_txt).state.c_str()).c_str();
             text_align: "CENTER"
             text_color: "0x0000EF"
-            text_font: font_roboto_400_20
+            text_font: font_roboto_700_20
             width: 91
             x: 53
             y: 140
@@ -315,6 +492,304 @@ lvgl:
             width: 116
             x: 67
             y: 65
+        - obj:
+            id: w_mtzpn9n56adq6
+            border_color: "0x000000"
+            border_width: 0
+            height: 40
+            layout:
+              type: flex
+              flex_align_cross: center
+              flex_align_main: space_around
+              flex_flow: row
+            radius: 8
+            widgets:
+              -
+                button:
+                  bg_opa: transp
+                  border_width: 0
+                  height: 100%
+                  layout:
+                    type: flex
+                    flex_align_cross: center
+                    flex_align_main: center
+                  on_click:
+                    -
+                      script.execute:
+                        id: change_page_to
+                        target_page: !lambda 'return id(display_page) - 1;'
+                  pad_all: 0
+                  radius: 0
+                  widgets:
+                    -
+                      label:
+                        align: center
+                        text: "\U000F0141"
+                        text_color: "0x000000"
+                        text_font: font_material_design_icons_400_24
+                  width: 40
+              -
+                button:
+                  bg_opa: transp
+                  border_width: 0
+                  height: 100%
+                  layout:
+                    type: flex
+                    flex_align_cross: center
+                    flex_align_main: center
+                  on_click:
+                    -
+                      script.execute:
+                        id: change_page_to
+                        target_page: 0
+                  pad_all: 0
+                  radius: 0
+                  widgets:
+                    -
+                      label:
+                        align: center
+                        text: "\U000F02DC"
+                        text_color: "0x000000"
+                        text_font: font_material_design_icons_400_24
+                  width: 40
+              -
+                button:
+                  bg_opa: transp
+                  border_width: 0
+                  height: 100%
+                  layout:
+                    type: flex
+                    flex_align_cross: center
+                    flex_align_main: center
+                  on_click:
+                    -
+                      script.execute:
+                        id: change_page_to
+                        target_page: !lambda 'return id(display_page) + 1;'
+                  pad_all: 0
+                  radius: 0
+                  widgets:
+                    -
+                      label:
+                        align: center
+                        text: "\U000F0142"
+                        text_color: "0x000000"
+                        text_font: font_material_design_icons_400_24
+                  width: 40
+            width: 758
+            x: 21
+            y: 419
+        - label:
+            id: w_mtzq19h4olso8
+            border_side: none
+            height: 40
+            radius: 0
+            text: "thuis pagina"
+            text_align: left
+            text_color: "0x000000"
+            text_font: font_roboto_600_20
+            width: 116
+            x: 317
+            y: 45
     - id: page_1
       widgets:
-        []
+        - obj:
+            id: w_mtzpy8k7hjbx3
+            border_color: "0x000000"
+            border_width: 0
+            height: 40
+            layout:
+              type: flex
+              flex_align_cross: center
+              flex_align_main: space_around
+              flex_flow: row
+            radius: 8
+            widgets:
+              -
+                button:
+                  bg_opa: transp
+                  border_width: 0
+                  height: 100%
+                  layout:
+                    type: flex
+                    flex_align_cross: center
+                    flex_align_main: center
+                  on_click:
+                    -
+                      script.execute:
+                        id: change_page_to
+                        target_page: !lambda 'return id(display_page) - 1;'
+                  pad_all: 0
+                  radius: 0
+                  widgets:
+                    -
+                      label:
+                        align: center
+                        text: "\U000F0141"
+                        text_color: "0x000000"
+                        text_font: font_material_design_icons_400_24
+                  width: 40
+              -
+                button:
+                  bg_opa: transp
+                  border_width: 0
+                  height: 100%
+                  layout:
+                    type: flex
+                    flex_align_cross: center
+                    flex_align_main: center
+                  on_click:
+                    -
+                      script.execute:
+                        id: change_page_to
+                        target_page: 0
+                  pad_all: 0
+                  radius: 0
+                  widgets:
+                    -
+                      label:
+                        align: center
+                        text: "\U000F02DC"
+                        text_color: "0x000000"
+                        text_font: font_material_design_icons_400_24
+                  width: 40
+              -
+                button:
+                  bg_opa: transp
+                  border_width: 0
+                  height: 100%
+                  layout:
+                    type: flex
+                    flex_align_cross: center
+                    flex_align_main: center
+                  on_click:
+                    -
+                      script.execute:
+                        id: change_page_to
+                        target_page: !lambda 'return id(display_page) + 1;'
+                  pad_all: 0
+                  radius: 0
+                  widgets:
+                    -
+                      label:
+                        align: center
+                        text: "\U000F0142"
+                        text_color: "0x000000"
+                        text_font: font_material_design_icons_400_24
+                  width: 40
+            width: 758
+            x: 31
+            y: 429
+        - label:
+            id: w_mtzq0p88f3qv5
+            border_side: none
+            height: 40
+            radius: 0
+            text: "pagina 1"
+            text_align: left
+            text_color: "0x000000"
+            text_font: font_roboto_600_20
+            width: 116
+            x: 77
+            y: 75
+    - id: page_2
+      widgets:
+        - obj:
+            id: w_mtzpz0ufl98fk
+            border_color: "0x000000"
+            border_width: 0
+            height: 40
+            layout:
+              type: flex
+              flex_align_cross: center
+              flex_align_main: space_around
+              flex_flow: row
+            radius: 8
+            widgets:
+              -
+                button:
+                  bg_opa: transp
+                  border_width: 0
+                  height: 100%
+                  layout:
+                    type: flex
+                    flex_align_cross: center
+                    flex_align_main: center
+                  on_click:
+                    -
+                      script.execute:
+                        id: change_page_to
+                        target_page: !lambda 'return id(display_page) - 1;'
+                  pad_all: 0
+                  radius: 0
+                  widgets:
+                    -
+                      label:
+                        align: center
+                        text: "\U000F0141"
+                        text_color: "0x000000"
+                        text_font: font_material_design_icons_400_24
+                  width: 40
+              -
+                button:
+                  bg_opa: transp
+                  border_width: 0
+                  height: 100%
+                  layout:
+                    type: flex
+                    flex_align_cross: center
+                    flex_align_main: center
+                  on_click:
+                    -
+                      script.execute:
+                        id: change_page_to
+                        target_page: 0
+                  pad_all: 0
+                  radius: 0
+                  widgets:
+                    -
+                      label:
+                        align: center
+                        text: "\U000F02DC"
+                        text_color: "0x000000"
+                        text_font: font_material_design_icons_400_24
+                  width: 40
+              -
+                button:
+                  bg_opa: transp
+                  border_width: 0
+                  height: 100%
+                  layout:
+                    type: flex
+                    flex_align_cross: center
+                    flex_align_main: center
+                  on_click:
+                    -
+                      script.execute:
+                        id: change_page_to
+                        target_page: !lambda 'return id(display_page) + 1;'
+                  pad_all: 0
+                  radius: 0
+                  widgets:
+                    -
+                      label:
+                        align: center
+                        text: "\U000F0142"
+                        text_color: "0x000000"
+                        text_font: font_material_design_icons_400_24
+                  width: 40
+            width: 758
+            x: 31
+            y: 429
+        - label:
+            id: w_mtzq0ypki1aag
+            border_side: none
+            height: 40
+            radius: 0
+            text: "pagina 2"
+            text_align: left
+            text_color: "0x000000"
+            text_font: font_roboto_600_20
+            width: 116
+            x: 352
+            y: 56

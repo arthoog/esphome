@@ -183,8 +183,8 @@ binary_sensor:
     touchscreen_id: my_touchscreen
     x_min: 21
     x_max: 273
-    y_min: 378
-    y_max: 456
+    y_min: 379
+    y_max: 457
     on_press:
       - if:
           condition:
@@ -199,8 +199,8 @@ binary_sensor:
     touchscreen_id: my_touchscreen
     x_min: 273
     x_max: 525
-    y_min: 378
-    y_max: 456
+    y_min: 379
+    y_max: 457
     on_press:
       - if:
           condition:
@@ -215,8 +215,8 @@ binary_sensor:
     touchscreen_id: my_touchscreen
     x_min: 525
     x_max: 777
-    y_min: 378
-    y_max: 456
+    y_min: 379
+    y_max: 457
     on_press:
       - if:
           condition:
@@ -229,10 +229,10 @@ binary_sensor:
   - platform: touchscreen
     id: nav_prev_w_mtzpy8k7hjbx3
     touchscreen_id: my_touchscreen
-    x_min: 21
-    x_max: 273
-    y_min: 368
-    y_max: 456
+    x_min: 0
+    x_max: 266
+    y_min: 423
+    y_max: 480
     on_press:
       - if:
           condition:
@@ -245,10 +245,10 @@ binary_sensor:
   - platform: touchscreen
     id: nav_home_w_mtzpy8k7hjbx3
     touchscreen_id: my_touchscreen
-    x_min: 273
-    x_max: 525
-    y_min: 368
-    y_max: 456
+    x_min: 266
+    x_max: 532
+    y_min: 423
+    y_max: 480
     on_press:
       - if:
           condition:
@@ -261,10 +261,10 @@ binary_sensor:
   - platform: touchscreen
     id: nav_next_w_mtzpy8k7hjbx3
     touchscreen_id: my_touchscreen
-    x_min: 525
-    x_max: 777
-    y_min: 368
-    y_max: 456
+    x_min: 532
+    x_max: 798
+    y_min: 423
+    y_max: 480
     on_press:
       - if:
           condition:
@@ -277,10 +277,10 @@ binary_sensor:
   - platform: touchscreen
     id: nav_prev_w_mtzpz0ufl98fk
     touchscreen_id: my_touchscreen
-    x_min: 38
-    x_max: 195
-    y_min: 305
-    y_max: 446
+    x_min: 0
+    x_max: 266
+    y_min: 398
+    y_max: 480
     on_press:
       - if:
           condition:
@@ -293,10 +293,10 @@ binary_sensor:
   - platform: touchscreen
     id: nav_home_w_mtzpz0ufl98fk
     touchscreen_id: my_touchscreen
-    x_min: 195
-    x_max: 352
-    y_min: 305
-    y_max: 446
+    x_min: 266
+    x_max: 532
+    y_min: 398
+    y_max: 480
     on_press:
       - if:
           condition:
@@ -307,12 +307,28 @@ binary_sensor:
                 id: change_page_to
                 target_page: 0
   - platform: touchscreen
+    id: nav_next_w_mtzpz0ufl98fk
+    touchscreen_id: my_touchscreen
+    x_min: 532
+    x_max: 798
+    y_min: 398
+    y_max: 480
+    on_press:
+      - if:
+          condition:
+            lambda: 'return id(display_page) == 2 && (millis() - id(last_touch_time) > 2000);'
+          then:
+            - lambda: 'id(last_touch_time) = millis();'
+            - script.execute:
+                id: change_page_to
+                target_page: !lambda 'return id(display_page) + 1;'
+  - platform: touchscreen
     id: nav_prev_w_mu04xdf0w2fyc
     touchscreen_id: my_touchscreen
-    x_min: 228
-    x_max: 346
-    y_min: 380
-    y_max: 458
+    x_min: 0
+    x_max: 133
+    y_min: 0
+    y_max: 62
     on_press:
       - if:
           condition:
@@ -325,10 +341,10 @@ binary_sensor:
   - platform: touchscreen
     id: nav_home_w_mu04xdf0w2fyc
     touchscreen_id: my_touchscreen
-    x_min: 346
-    x_max: 464
-    y_min: 380
-    y_max: 458
+    x_min: 133
+    x_max: 266
+    y_min: 0
+    y_max: 62
     on_press:
       - if:
           condition:
@@ -341,10 +357,10 @@ binary_sensor:
   - platform: touchscreen
     id: nav_next_w_mu04xdf0w2fyc
     touchscreen_id: my_touchscreen
-    x_min: 464
-    x_max: 582
-    y_min: 380
-    y_max: 458
+    x_min: 266
+    x_max: 399
+    y_min: 0
+    y_max: 62
     on_press:
       - if:
           condition:
@@ -487,7 +503,7 @@ script:
           condition:
             lambda: 'return id(initial_sensor_sync_pending);'
           then:
-            - logger.log: "ESPHome Designer build: sig=1df0a9ad mode=lvgl pages=4 widgets=16 types=label:4,lvgl_button:3,lvgl_label:3,sensor_text:2,template_nav_bar:4"
+            - logger.log: "ESPHome Designer build: sig=a760a646 mode=lvgl pages=4 widgets=16 types=label:4,lvgl_button:3,lvgl_label:3,sensor_text:2,template_nav_bar:4"
             - logger.log: "OTA hint: if this build line does not match the YAML header, the device booted a different image or rolled back."
             - logger.log: "Waiting 5s for initial sensor updates..."
             - delay: 5s
@@ -646,7 +662,7 @@ lvgl:
                   width: 52
             width: 758
             x: 21
-            y: 378
+            y: 379
         - button:
             id: w_mu04s54b7qpyi
             bg_color: "0x8BAA96"
@@ -683,9 +699,10 @@ lvgl:
       widgets:
         - obj:
             id: w_mtzpy8k7hjbx3
+            bg_color: "0x0091FF"
             border_color: "0x000000"
             border_width: 0
-            height: 88
+            height: 57
             layout:
               type: flex
               flex_align_cross: center
@@ -765,9 +782,9 @@ lvgl:
                         text_color: "0x000000"
                         text_font: font_material_design_icons_400_36
                   width: 52
-            width: 758
-            x: 21
-            y: 368
+            width: 800
+            x: 0
+            y: 423
         - label:
             id: w_mtzq0p88f3qv5
             border_side: none
@@ -831,7 +848,7 @@ lvgl:
             bg_color: "0x61FF3C"
             border_color: "0x000000"
             border_width: 1
-            height: 141
+            height: 82
             layout:
               type: flex
               flex_align_cross: center
@@ -887,19 +904,44 @@ lvgl:
                         text_color: "0x000000"
                         text_font: font_material_design_icons_400_36
                   width: 52
-            width: 314
-            x: 38
-            y: 305
+              -
+                button:
+                  bg_opa: transp
+                  border_width: 0
+                  height: 100%
+                  layout:
+                    type: flex
+                    flex_align_cross: center
+                    flex_align_main: center
+                  on_click:
+                    -
+                      script.execute:
+                        id: change_page_to
+                        target_page: !lambda 'return id(display_page) + 1;'
+                  pad_all: 0
+                  radius: 0
+                  widgets:
+                    -
+                      label:
+                        align: center
+                        text: "\U000F0142"
+                        text_color: "0x000000"
+                        text_font: font_material_design_icons_400_36
+                  width: 52
+            width: 800
+            x: 0
+            y: 398
     - id: page_3
       layout: 4x4
       widgets:
         - obj:
             id: w_mu04xdf0w2fyc
+            bg_color: "0x000000"
             border_color: "0x000000"
             border_width: 0
-            grid_cell_column_pos: 2
+            grid_cell_column_pos: 1
             grid_cell_column_span: 2
-            grid_cell_row_pos: 3
+            grid_cell_row_pos: 0
             grid_cell_row_span: 1
             grid_cell_x_align: stretch
             grid_cell_y_align: stretch
@@ -931,7 +973,7 @@ lvgl:
                       label:
                         align: center
                         text: "\U000F0141"
-                        text_color: "0x000000"
+                        text_color: "0xFFFFFF"
                         text_font: font_material_design_icons_400_24
                   width: 40
               -
@@ -955,7 +997,7 @@ lvgl:
                       label:
                         align: center
                         text: "\U000F02DC"
-                        text_color: "0x000000"
+                        text_color: "0xFFFFFF"
                         text_font: font_material_design_icons_400_24
                   width: 40
               -
@@ -979,14 +1021,14 @@ lvgl:
                       label:
                         align: center
                         text: "\U000F0142"
-                        text_color: "0x000000"
+                        text_color: "0xFFFFFF"
                         text_font: font_material_design_icons_400_24
                   width: 40
         - button:
             id: w_mu04yvxpy8aiq
             bg_color: "0x8BAA96"
             border_width: 4
-            grid_cell_column_pos: 2
+            grid_cell_column_pos: 3
             grid_cell_column_span: 1
             grid_cell_row_pos: 1
             grid_cell_row_span: 1
@@ -1008,7 +1050,7 @@ lvgl:
         - label:
             id: w_mu04yvxp34znk
             border_side: none
-            grid_cell_column_pos: 2
+            grid_cell_column_pos: 3
             grid_cell_column_span: 1
             grid_cell_row_pos: 0
             grid_cell_row_span: 1

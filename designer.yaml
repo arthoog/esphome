@@ -184,7 +184,7 @@ binary_sensor:
     x_min: 21
     x_max: 273
     y_min: 374
-    y_max: 414
+    y_max: 461
     on_press:
       - if:
           condition:
@@ -200,7 +200,7 @@ binary_sensor:
     x_min: 273
     x_max: 525
     y_min: 374
-    y_max: 414
+    y_max: 461
     on_press:
       - if:
           condition:
@@ -216,7 +216,7 @@ binary_sensor:
     x_min: 525
     x_max: 777
     y_min: 374
-    y_max: 414
+    y_max: 461
     on_press:
       - if:
           condition:
@@ -232,7 +232,7 @@ binary_sensor:
     x_min: 21
     x_max: 273
     y_min: 319
-    y_max: 359
+    y_max: 420
     on_press:
       - if:
           condition:
@@ -248,7 +248,7 @@ binary_sensor:
     x_min: 273
     x_max: 525
     y_min: 319
-    y_max: 359
+    y_max: 420
     on_press:
       - if:
           condition:
@@ -264,7 +264,7 @@ binary_sensor:
     x_min: 525
     x_max: 777
     y_min: 319
-    y_max: 359
+    y_max: 420
     on_press:
       - if:
           condition:
@@ -280,7 +280,7 @@ binary_sensor:
     x_min: 180
     x_max: 295
     y_min: 181
-    y_max: 271
+    y_max: 337
     on_press:
       - if:
           condition:
@@ -296,7 +296,7 @@ binary_sensor:
     x_min: 295
     x_max: 410
     y_min: 181
-    y_max: 271
+    y_max: 337
     on_press:
       - if:
           condition:
@@ -312,7 +312,7 @@ binary_sensor:
     x_min: 410
     x_max: 525
     y_min: 181
-    y_max: 271
+    y_max: 337
     on_press:
       - if:
           condition:
@@ -431,7 +431,7 @@ script:
           condition:
             lambda: 'return id(initial_sensor_sync_pending);'
           then:
-            - logger.log: "ESPHome Designer build: sig=487fca8b mode=lvgl pages=3 widgets=9 types=label:4,sensor_text:2,template_nav_bar:3"
+            - logger.log: "ESPHome Designer build: sig=4058ca17 mode=lvgl pages=3 widgets=9 types=label:4,sensor_text:2,template_nav_bar:3"
             - logger.log: "OTA hint: if this build line does not match the YAML header, the device booted a different image or rolled back."
             - logger.log: "Waiting 5s for initial sensor updates..."
             - delay: 5s
@@ -496,7 +496,7 @@ lvgl:
             id: w_mtzpn9n56adq6
             border_color: "0x000000"
             border_width: 2
-            height: 40
+            height: 87
             layout:
               type: flex
               flex_align_cross: center
@@ -597,7 +597,7 @@ lvgl:
             id: w_mtzpy8k7hjbx3
             border_color: "0x000000"
             border_width: 0
-            height: 40
+            height: 101
             layout:
               type: flex
               flex_align_cross: center
@@ -698,7 +698,7 @@ lvgl:
             id: w_mtzpz0ufl98fk
             border_color: "0x000000"
             border_width: 0
-            height: 90
+            height: 156
             layout:
               type: flex
               flex_align_cross: center

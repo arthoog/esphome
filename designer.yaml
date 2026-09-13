@@ -123,6 +123,7 @@ i2c:
     scl: 20
     scan: true
 
+#=============================================
 globals:
   - id: display_page
     type: int
@@ -140,6 +141,10 @@ globals:
     type: bool
     restore_value: false
     initial_value: 'true'
+  - id: last_page_switch_time
+    type: uint32_t
+    restore_value: false
+    initial_value: '0'
 
 time:
   - platform: homeassistant
@@ -147,15 +152,15 @@ time:
 
 sensor:
   - platform: homeassistant
-    id: input_text_displaytekst
-    entity_id: input_text.displaytekst
-    internal: true
-  - platform: homeassistant
     id: input_number_displayslider
     entity_id: input_number.displayslider
     on_value:
       then:
         - lvgl.widget.refresh: w_mtyxxlsyzejhl
+    internal: true
+  - platform: homeassistant
+    id: input_text_displaytekst
+    entity_id: input_text.displaytekst
     internal: true
 
 text_sensor:
@@ -187,8 +192,51 @@ font:
     size: 20
     glyphsets: [GF_Latin_Kernel]
     ignore_missing_glyphs: true
+  - file:
+      type: gfonts
+      family: "Roboto"
+      weight: 600
+      italic: false
+    id: font_roboto_600_20
+    size: 20
+    glyphsets: [GF_Latin_Kernel]
+    ignore_missing_glyphs: true
 
 script:
+  - id: change_page_to
+    parameters:
+      target_page: int
+    then:
+      - lambda: |-
+          int pages_count = 2;
+          int target = target_page;
+          while (target < 0) target += pages_count;
+          target %= pages_count;
+
+          // Debounce: Ignore page changes within 2000ms of last change
+          // (adjusted for LCD display update time)
+          uint32_t now = millis();
+          if (now - id(last_page_switch_time) < 2000) {
+            ESP_LOGD("display", "Page change ignored (debounce), last switch was %d ms ago", now - id(last_page_switch_time));
+            return;
+          }
+
+          if (id(display_page) != target) {
+            // Set debounce time BEFORE display update (update takes ~1.6s)
+            id(last_page_switch_time) = now;
+            id(display_page) = target;
+            ESP_LOGI("display", "Switched to page %d", target);
+          }
+      - if:
+          condition:
+            lambda: 'return id(display_page) == 0;'
+          then:
+            - lvgl.page.show: page_0
+      - if:
+          condition:
+            lambda: 'return id(display_page) == 1;'
+          then:
+            - lvgl.page.show: page_1
 
   - id: manage_run_and_sleep
     mode: restart
@@ -206,12 +254,13 @@ script:
           condition:
             lambda: 'return id(initial_sensor_sync_pending);'
           then:
-            - logger.log: "ESPHome Designer build: sig=d923372f mode=lvgl pages=1 widgets=3 types=label:1,sensor_text:2"
+            - logger.log: "ESPHome Designer build: sig=4fde7321 mode=lvgl pages=2 widgets=3 types=label:1,sensor_text:2"
             - logger.log: "OTA hint: if this build line does not match the YAML header, the device booted a different image or rolled back."
             - logger.log: "Waiting 5s for initial sensor updates..."
             - delay: 5s
             - lambda: 'id(initial_sensor_sync_pending) = false;'
       - lambda: |-
+          int p = id(display_page);
           int interval = id(page_refresh_default_s);
           id(page_refresh_current_s) = interval;
       - delay: !lambda 'return id(page_refresh_current_s) * 1000;'
@@ -232,16 +281,28 @@ lvgl:
     - id: page_0
       widgets:
         - label:
-            id: w_mtyxuucppjk5g
+            id: w_mtyxxlsyzejhl
             height: 40
             text: !lambda |-
-              return str_sprintf("displaytekst: %s", id(input_text_displaytekst_txt).state.c_str()).c_str();
+              return str_sprintf("%.1f %%", id(input_number_displayslider).state).c_str();
             text_align: "LEFT"
-            text_color: "0x000000"
+            text_color: "0x005F00"
             text_font: font_roboto_400_20
-            width: 149
+            width: 116
             x: 67
-            y: 144
+            y: 240
+        - label:
+            id: w_mtyxuucppjk5g
+            bg_color: "0xAFACAF"
+            height: 51
+            text: !lambda |-
+              return str_sprintf("%s", id(input_text_displaytekst_txt).state.c_str()).c_str();
+            text_align: "CENTER"
+            text_color: "0x0000EF"
+            text_font: font_roboto_400_20
+            width: 91
+            x: 53
+            y: 140
         - label:
             id: w_mtyxhl970iljs
             border_side: none
@@ -250,18 +311,10 @@ lvgl:
             text: "Art was hier"
             text_align: left
             text_color: "0x000000"
-            text_font: font_roboto_400_20
+            text_font: font_roboto_600_20
             width: 116
             x: 67
             y: 65
-        - label:
-            id: w_mtyxxlsyzejhl
-            height: 40
-            text: !lambda |-
-              return str_sprintf("displaytekst: %.2f %%", id(input_number_displayslider).state).c_str();
-            text_align: "LEFT"
-            text_color: "0x000000"
-            text_font: font_roboto_400_20
-            width: 297
-            x: 67
-            y: 240
+    - id: page_1
+      widgets:
+        []

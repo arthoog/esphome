@@ -499,7 +499,7 @@ script:
           condition:
             lambda: 'return id(initial_sensor_sync_pending);'
           then:
-            - logger.log: "ESPHome Designer build: sig=90202b26 mode=lvgl pages=4 widgets=16 types=label:4,lvgl_button:3,lvgl_label:3,sensor_text:2,template_nav_bar:4"
+            - logger.log: "ESPHome Designer build: sig=1eac4a82 mode=lvgl pages=4 widgets=16 types=label:4,lvgl_button:3,lvgl_label:3,sensor_text:2,template_nav_bar:4"
             - logger.log: "OTA hint: if this build line does not match the YAML header, the device booted a different image or rolled back."
             - logger.log: "Waiting 5s for initial sensor updates..."
             - delay: 5s
@@ -929,18 +929,12 @@ lvgl:
             x: 0
             y: 402
     - id: page_3
-      layout: 6x6
       widgets:
         - button:
             id: w_mu04yvxpy8aiq
             bg_color: "0x8BAA96"
             border_width: 4
-            grid_cell_column_pos: 4
-            grid_cell_column_span: 1
-            grid_cell_row_pos: 1
-            grid_cell_row_span: 1
-            grid_cell_x_align: stretch
-            grid_cell_y_align: stretch
+            height: 82
             on_click:
               -
                 homeassistant.action:
@@ -954,30 +948,26 @@ lvgl:
                   text: "klik"
                   text_color: "0x000000"
                   text_font: font_roboto_400_24
+            width: 135
+            x: 533
+            y: 80
         - label:
             id: w_mu04yvxp34znk
             border_side: none
-            grid_cell_column_pos: 4
-            grid_cell_column_span: 1
-            grid_cell_row_pos: 0
-            grid_cell_row_span: 1
-            grid_cell_x_align: stretch
-            grid_cell_y_align: stretch
+            height: 40
             radius: 0
             text: "binnenbol"
             text_color: "0x000000"
             text_font: font_roboto_400_20
+            width: 120
+            x: 533
+            y: 0
         - obj:
             id: w_mu07b5qrq3jod
             bg_color: "0x0090FF"
             border_color: "0x000000"
             border_width: 0
-            grid_cell_column_pos: 3
-            grid_cell_column_span: 6
-            grid_cell_row_pos: 5
-            grid_cell_row_span: 1
-            grid_cell_x_align: stretch
-            grid_cell_y_align: stretch
+            height: 80
             layout:
               type: flex
               flex_align_cross: center
@@ -1057,3 +1047,6 @@ lvgl:
                         text_color: "0x000000"
                         text_font: font_material_design_icons_400_36
                   width: 52
+            width: 800
+            x: 0
+            y: 400

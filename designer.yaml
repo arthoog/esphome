@@ -183,7 +183,7 @@ binary_sensor:
     touchscreen_id: my_touchscreen
     x_min: 21
     x_max: 273
-    y_min: 399
+    y_min: 340
     y_max: 462
     on_press:
       - if:
@@ -199,7 +199,7 @@ binary_sensor:
     touchscreen_id: my_touchscreen
     x_min: 273
     x_max: 525
-    y_min: 399
+    y_min: 340
     y_max: 462
     on_press:
       - if:
@@ -215,7 +215,7 @@ binary_sensor:
     touchscreen_id: my_touchscreen
     x_min: 525
     x_max: 777
-    y_min: 399
+    y_min: 340
     y_max: 462
     on_press:
       - if:
@@ -231,7 +231,7 @@ binary_sensor:
     touchscreen_id: my_touchscreen
     x_min: 21
     x_max: 273
-    y_min: 319
+    y_min: 283
     y_max: 420
     on_press:
       - if:
@@ -247,7 +247,7 @@ binary_sensor:
     touchscreen_id: my_touchscreen
     x_min: 273
     x_max: 525
-    y_min: 319
+    y_min: 283
     y_max: 420
     on_press:
       - if:
@@ -263,7 +263,7 @@ binary_sensor:
     touchscreen_id: my_touchscreen
     x_min: 525
     x_max: 777
-    y_min: 319
+    y_min: 283
     y_max: 420
     on_press:
       - if:
@@ -279,7 +279,7 @@ binary_sensor:
     touchscreen_id: my_touchscreen
     x_min: 38
     x_max: 195
-    y_min: 366
+    y_min: 301
     y_max: 442
     on_press:
       - if:
@@ -295,7 +295,7 @@ binary_sensor:
     touchscreen_id: my_touchscreen
     x_min: 195
     x_max: 352
-    y_min: 366
+    y_min: 301
     y_max: 442
     on_press:
       - if:
@@ -419,7 +419,7 @@ script:
           condition:
             lambda: 'return id(initial_sensor_sync_pending);'
           then:
-            - logger.log: "ESPHome Designer build: sig=30ef5524 mode=lvgl pages=3 widgets=9 types=label:4,sensor_text:2,template_nav_bar:3"
+            - logger.log: "ESPHome Designer build: sig=ef336dc9 mode=lvgl pages=3 widgets=9 types=label:4,sensor_text:2,template_nav_bar:3"
             - logger.log: "OTA hint: if this build line does not match the YAML header, the device booted a different image or rolled back."
             - logger.log: "Waiting 5s for initial sensor updates..."
             - delay: 5s
@@ -496,7 +496,7 @@ lvgl:
             id: w_mtzpn9n56adq6
             border_color: "0x000000"
             border_width: 2
-            height: 63
+            height: 122
             layout:
               type: flex
               flex_align_cross: center
@@ -578,14 +578,14 @@ lvgl:
                   width: 52
             width: 758
             x: 21
-            y: 399
+            y: 340
     - id: page_1
       widgets:
         - obj:
             id: w_mtzpy8k7hjbx3
             border_color: "0x000000"
             border_width: 0
-            height: 101
+            height: 137
             layout:
               type: flex
               flex_align_cross: center
@@ -667,7 +667,7 @@ lvgl:
                   width: 40
             width: 758
             x: 21
-            y: 319
+            y: 283
         - label:
             id: w_mtzq0p88f3qv5
             border_side: none
@@ -699,7 +699,7 @@ lvgl:
             bg_color: "0x61FF3C"
             border_color: "0x000000"
             border_width: 1
-            height: 76
+            height: 141
             layout:
               type: flex
               flex_align_cross: center
@@ -757,4 +757,4 @@ lvgl:
                   width: 52
             width: 314
             x: 38
-            y: 366
+            y: 301

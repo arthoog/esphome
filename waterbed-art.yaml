@@ -46,12 +46,17 @@ sensor:
     name: Resistance Sensor
   - platform: adc
     id: source_sensor
-    pin: 10
+    pin: GPIO10
+
+# output:
+#   - platform: ledc
+#     pin: GPIO2
+#     id: verwarming_pwm
+#     dithering: false
+#     frequency: 1
 
 output:
-  - platform: ledc
-    pin: 2
+  - platform: slow_pwm
+    pin: GPIO12
     id: verwarming_pwm
-    dithering: false
-    frequency: 1
-
+    period: 1000ms

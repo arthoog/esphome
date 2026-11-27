@@ -57,6 +57,13 @@ sensor:
 
 output:
   - platform: slow_pwm
-    pin: GPIO12
+    pin: GPIO47
     id: verwarming_pwm
     period: 1000ms
+
+light:
+  - platform: monochromatic
+    name: "PWM Slider"
+    output: verwarming_pwm
+    gamma_correct: 1.0          
+    

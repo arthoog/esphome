@@ -40,7 +40,6 @@ sensor:
       reference_resistance: 10kOhm
     name: NTC Temperature
 
-#sensor:
   - platform: pid
     climate_id: pid_id
     name: "PID verwarmingsoutput"

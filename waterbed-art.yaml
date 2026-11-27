@@ -28,6 +28,8 @@ wifi:
 
 captive_portal:
 
+bluetooth_proxy:
+
 sensor:
   - platform: ntc
     id: temperatuur
@@ -81,5 +83,3 @@ climate:
     deadband_parameters:
       threshold_high: 0.1°C       # deadband within +/-0.1°C of target_temperature
       threshold_low: -0.1°C
-
-    

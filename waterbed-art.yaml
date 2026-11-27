@@ -65,5 +65,6 @@ light:
   - platform: monochromatic
     name: "PWM Slider"
     output: verwarming_pwm
-    gamma_correct: 1.0          
+    gamma_correct: 1.0
+    
     

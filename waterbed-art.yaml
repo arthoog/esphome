@@ -47,4 +47,11 @@ sensor:
   - platform: adc
     id: source_sensor
     pin: 10
-    
+
+output:
+  - platform: ledc
+    pin: 2
+    id: verwarming_pwm
+    dithering: false
+    frequency: 1
+

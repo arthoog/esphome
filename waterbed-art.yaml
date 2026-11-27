@@ -1,0 +1,29 @@
+# Board: Generic ESP32-S3 Board (Generic)
+# Definition: definitions/boards/generic-esp32s3/manifest.yaml
+
+esphome:
+  name: waterbed-art
+  friendly_name: waterbed art
+
+esp32:
+  variant: esp32s3
+  framework:
+    type: esp-idf
+
+logger:
+
+api:
+  encryption:
+    key: "ZifOwa3BCHW/u+8jkdM0mUHJZ7hU5noHaKtx44YwG14="
+
+ota:
+  - platform: esphome
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    ssid: waterbed art Fallback Hotspot
+    password: "UCpti4IGdSqD"
+
+captive_portal:

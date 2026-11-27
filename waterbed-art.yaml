@@ -57,7 +57,7 @@ sensor:
 
 output:
   - platform: slow_pwm
-    pin: GPIO47
+    pin: GPIO43
     id: verwarming_pwm
     period: 1000ms
 

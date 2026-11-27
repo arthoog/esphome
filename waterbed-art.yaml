@@ -30,6 +30,7 @@ captive_portal:
 
 sensor:
   - platform: ntc
+    id: temperatuur
     sensor: resistance_sensor
     calibration:
       b_constant: 3950
@@ -56,8 +57,25 @@ output:
 
 light:
   - platform: monochromatic
+    id: verwarming_sturing
     name: "PWM Slider"
     output: verwarming_pwm
     gamma_correct: 1.0
     
+climate:
+  - platform: pid
+    name: "PID Climate Controller"
+    sensor: temperatuur
+    default_target_temperature: 21°C
+    heat_output: verwarming_pwm
+    control_parameters:
+      kp: 0.49460
+      ki: 0.00487
+      kd: 12.56301
+      output_averaging_samples: 5      # smooth the output over 5 samples
+      derivative_averaging_samples: 2  # smooth the derivative value over 2 samples
+    deadband_parameters:
+      threshold_high: 0.5°C       # deadband within +/-0.5°C of target_temperature
+      threshold_low: -0.5°C
+
     

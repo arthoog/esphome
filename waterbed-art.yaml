@@ -69,7 +69,7 @@ climate:
     default_target_temperature: 28 °C
     visual:
       min_temperature: 24 °C
-      max_temperature: 30 °C
+      max_temperature: 32 °C
       temperature_step: 0.1 °C
     heat_output: verwarming_pwm
     control_parameters:

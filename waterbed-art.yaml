@@ -40,13 +40,20 @@ sensor:
       reference_resistance: 10kOhm
     name: NTC Temperature
 
-  # Example source sensors:
+#sensor:
+  - platform: pid
+    climate_id: pid_id
+    name: "PID verwarmingsoutput"
+    type: HEAT
+    accuracy_decimals: 3  # Example source sensors:
+
   - platform: resistance
     id: resistance_sensor
     sensor: source_sensor
     configuration: DOWNSTREAM
     resistor: 5.6kOhm
     name: Resistance Sensor
+
   - platform: adc
     id: source_sensor
     pin: GPIO10
@@ -67,6 +74,7 @@ light:
 climate:
   - platform: pid
     name: "PID Climate Controller"
+    id: pid_id
     sensor: temperatuur
     default_target_temperature: 28 °C
     visual:
@@ -83,3 +91,5 @@ climate:
     deadband_parameters:
       threshold_high: 0.1°C       # deadband within +/-0.1°C of target_temperature
       threshold_low: -0.1°C
+
+      

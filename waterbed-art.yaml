@@ -66,7 +66,11 @@ climate:
   - platform: pid
     name: "PID Climate Controller"
     sensor: temperatuur
-    default_target_temperature: 21°C
+    default_target_temperature: 28 °C
+    visual:
+      min_temperature: 24 °C
+      max_temperature: 30 °C
+      temperature_step: 0.1 °C
     heat_output: verwarming_pwm
     control_parameters:
       kp: 0.49460
@@ -75,7 +79,7 @@ climate:
       output_averaging_samples: 5      # smooth the output over 5 samples
       derivative_averaging_samples: 2  # smooth the derivative value over 2 samples
     deadband_parameters:
-      threshold_high: 0.5°C       # deadband within +/-0.5°C of target_temperature
-      threshold_low: -0.5°C
+      threshold_high: 0.1°C       # deadband within +/-0.5°C of target_temperature
+      threshold_low: -0.1°C
 
     

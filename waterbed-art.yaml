@@ -27,3 +27,24 @@ wifi:
     password: "UCpti4IGdSqD"
 
 captive_portal:
+
+sensor:
+  - platform: ntc
+    sensor: resistance_sensor
+    calibration:
+      b_constant: 3950
+      reference_temperature: 25°C
+      reference_resistance: 10kOhm
+    name: NTC Temperature
+
+  # Example source sensors:
+  - platform: resistance
+    id: resistance_sensor
+    sensor: source_sensor
+    configuration: DOWNSTREAM
+    resistor: 5.6kOhm
+    name: Resistance Sensor
+  - platform: adc
+    id: source_sensor
+    pin: 10
+    

@@ -48,13 +48,6 @@ sensor:
     id: source_sensor
     pin: GPIO10
 
-# output:
-#   - platform: ledc
-#     pin: GPIO2
-#     id: verwarming_pwm
-#     dithering: false
-#     frequency: 1
-
 output:
   - platform: slow_pwm
     pin: GPIO43

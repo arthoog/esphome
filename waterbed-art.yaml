@@ -40,6 +40,7 @@ sensor:
       reference_resistance: 10kOhm
     name: NTC Temperature
 
+#sensor:
   - platform: pid
     climate_id: pid_id
     name: "PID verwarmingsoutput"
@@ -57,18 +58,84 @@ sensor:
     id: source_sensor
     pin: GPIO10
 
+globals:
+  - id: handmatig
+    type: bool
+    restore_value: no
+    initial_value: "false"
+
+  - id: handmatige_waarde
+    type: float
+    restore_value: no
+    initial_value: "0.0"
+
+  - id: pid_waarde
+    type: float
+    restore_value: no
+    initial_value: "0.0"
+
 output:
+  # De enige output die de fysieke pin aanstuurt
   - platform: slow_pwm
     pin: GPIO43
     id: verwarming_pwm
     period: 1000ms
 
+  # De PID schrijft hierheen; de waarde wordt bewaard en alleen
+  # doorgestuurd als de handmatige modus uit staat.
+  - platform: template
+    type: float
+    id: verwarming_pid_keuze
+    write_action:
+      - lambda: |-
+          id(pid_waarde) = state;
+      - if:
+          condition:
+            lambda: return !id(handmatig);
+          then:
+            - output.set_level:
+                id: verwarming_pwm
+                level: !lambda "return state;"
+
+  # De dashboard-schuif schrijft hierheen.
+  - platform: template
+    type: float
+    id: verwarming_handmatig
+    write_action:
+      - lambda: |-
+          id(handmatige_waarde) = state;
+      - if:
+          condition:
+            lambda: return id(handmatig);
+          then:
+            - output.set_level:
+                id: verwarming_pwm
+                level: !lambda "return state;"
+
 light:
   - platform: monochromatic
     id: verwarming_sturing
     name: "PWM Slider"
-    output: verwarming_pwm
+    output: verwarming_handmatig
     gamma_correct: 1.0
+
+switch:
+  - platform: template
+    name: "Handmatige verwarming"
+    id: handmatig_switch
+    lambda: return id(handmatig);
+    turn_on_action:
+      - lambda: |-
+          id(handmatig) = true;
+      - output.set_level:
+          id: verwarming_pwm
+          level: !lambda "return id(handmatige_waarde);"
+    turn_off_action:
+      - lambda: |-
+          id(handmatig) = false;
+      - output.set_level:
+          id: verwarming_pwm
+          level: !lambda "return id(pid_waarde);"
     
 climate:
   - platform: pid
@@ -80,7 +147,7 @@ climate:
       min_temperature: 24 °C
       max_temperature: 32 °C
       temperature_step: 0.1 °C
-    heat_output: verwarming_pwm
+    heat_output: verwarming_pid_keuze
     control_parameters:
       kp: 0.49460
       ki: 0.00487
@@ -91,4 +158,4 @@ climate:
       threshold_high: 0.1°C       # deadband within +/-0.1°C of target_temperature
       threshold_low: -0.1°C
 
-script:
+      

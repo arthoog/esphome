@@ -23,8 +23,7 @@ wifi:
   password: !secret wifi_password
   ap:
     ssid: waterbed art Fallback Hotspot
-    password: "UCpti4IGdSqD"
-
+    password: !secret waterbed_art__ap_password
 captive_portal:
 
 bluetooth_proxy:

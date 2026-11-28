@@ -91,4 +91,4 @@ climate:
       threshold_high: 0.1°C       # deadband within +/-0.1°C of target_temperature
       threshold_low: -0.1°C
 
-      
+script:

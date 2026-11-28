@@ -14,8 +14,7 @@ logger:
 
 api:
   encryption:
-    key: "ZifOwa3BCHW/u+8jkdM0mUHJZ7hU5noHaKtx44YwG14="
-
+    key: !secret waterbed_art__encryption_key
 ota:
   - platform: esphome
 

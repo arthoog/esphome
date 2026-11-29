@@ -49,6 +49,7 @@ sensor:
     id: source_sensor
     name: spanning
     pin: GPIO10
+    attenuation: 2.5db 
     update_interval: 5s
     
   - platform: pid

@@ -89,8 +89,8 @@ number:
     name: "PID Kp"
     id: pid_kp
     min_value: 0
-    max_value: 100
-    step: 0.001
+    max_value: 10
+    step: 0.1
     initial_value: 1.0
     optimistic: true
     set_action:
@@ -104,9 +104,9 @@ number:
     name: "PID Ki"
     id: pid_ki
     min_value: 0
-    max_value: 100
+    max_value: 0.1
     step: 0.001
-    initial_value: 1.0
+    initial_value: 0.001
     optimistic: true
     set_action:
       - climate.pid.set_control_parameters:
@@ -119,9 +119,9 @@ number:
     name: "PID Kd"
     id: pid_kd
     min_value: 0
-    max_value: 100
-    step: 0.001
-    initial_value: 1.0
+    max_value: 10
+    step: 0.1
+    initial_value: 0.0
     optimistic: true
     set_action:
       - climate.pid.set_control_parameters:

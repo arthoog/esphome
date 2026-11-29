@@ -30,6 +30,7 @@ web_server:
   
 bluetooth_proxy:
 
+  
 sensor:
   - platform: ntc
     id: temperatuur
@@ -60,6 +61,12 @@ sensor:
     type: HEAT
     accuracy_decimals: 2  # Example source sensors:
 
+  - platform: pid
+    climate_id: pid_id
+    name: "PID KP"
+    type: KP
+
+    
 globals:
   - id: handmatig
     type: bool
@@ -76,6 +83,54 @@ globals:
     restore_value: no
     initial_value: "0.0"
 
+    
+number:
+  - platform: template
+    name: "PID Kp"
+    id: pid_kp
+    min_value: 0
+    max_value: 100
+    step: 0.001
+    initial_value: 1.0
+    optimistic: true
+    set_action:
+      - climate.pid.set_control_parameters:
+          id: pid_id
+          kp: !lambda "return x;"
+          ki: !lambda "return id(pid_ki).state;"
+          kd: !lambda "return id(pid_kd).state;"
+
+  - platform: template
+    name: "PID Ki"
+    id: pid_ki
+    min_value: 0
+    max_value: 100
+    step: 0.001
+    initial_value: 1.0
+    optimistic: true
+    set_action:
+      - climate.pid.set_control_parameters:
+          id: pid_id
+          kp: !lambda "return x;"
+          ki: !lambda "return id(pid_kp).state;"
+          kd: !lambda "return id(pid_kd).state;"
+
+  - platform: template
+    name: "PID Kd"
+    id: pid_kd
+    min_value: 0
+    max_value: 100
+    step: 0.001
+    initial_value: 1.0
+    optimistic: true
+    set_action:
+      - climate.pid.set_control_parameters:
+          id: pid_id
+          kp: !lambda "return x;"
+          ki: !lambda "return id(pid_kp).state;"
+          kd: !lambda "return id(pid_ki).state;"
+
+          
 output:
   # De enige output die de fysieke pin aanstuurt
   - platform: slow_pwm
@@ -114,6 +169,7 @@ output:
                 id: verwarming_pwm
                 level: !lambda "return state;"
 
+                
 light:
   - platform: monochromatic
     id: verwarming_sturing
@@ -121,6 +177,7 @@ light:
     output: verwarming_handmatig
     gamma_correct: 1.0
 
+    
 switch:
   - platform: template
     name: "Handmatige verwarming"
@@ -138,7 +195,8 @@ switch:
       - output.set_level:
           id: verwarming_pwm
           level: !lambda "return id(pid_waarde);"
-    
+
+          
 climate:
   - platform: pid
     name: "PID Climate Controller"
@@ -159,5 +217,5 @@ climate:
     #deadband_parameters:
       #threshold_high: 0.1°C       # deadband within +/-0.1°C of target_temperature
       #threshold_low: -0.1°C
-
-      
+    icon: "mdi:bed-king-outline"
+    

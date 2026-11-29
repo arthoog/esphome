@@ -26,6 +26,8 @@ wifi:
     password: !secret waterbed_art__ap_password
 captive_portal:
 
+web_server:
+  
 bluetooth_proxy:
 
 sensor:

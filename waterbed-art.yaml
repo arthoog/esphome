@@ -55,6 +55,7 @@ sensor:
   - platform: adc
     id: source_sensor
     pin: GPIO10
+    update_interval: 1s
 
 globals:
   - id: handmatig

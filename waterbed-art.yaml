@@ -38,24 +38,24 @@ sensor:
       reference_resistance: 10kOhm
     name: NTC Temperature
 
-#sensor:
-  - platform: pid
-    climate_id: pid_id
-    name: "PID verwarmingsoutput"
-    type: HEAT
-    accuracy_decimals: 3  # Example source sensors:
-
   - platform: resistance
     id: resistance_sensor
     sensor: source_sensor
     configuration: DOWNSTREAM
-    resistor: 5.6kOhm
+    resistor: 22kOhm
     name: Resistance Sensor
 
   - platform: adc
     id: source_sensor
+    name: spanning
     pin: GPIO10
-    update_interval: 1s
+    update_interval: 5s
+    
+  - platform: pid
+    climate_id: pid_id
+    name: "PID verwarmingsoutput"
+    type: HEAT
+    accuracy_decimals: 2  # Example source sensors:
 
 globals:
   - id: handmatig
